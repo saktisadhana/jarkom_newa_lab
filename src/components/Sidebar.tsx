@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Calculator, CheckSquare, Compass, RotateCcw, X } from 'lucide-react';
+import { AudioLines, LayoutGrid, GraduationCap, BookOpen, Calculator, CheckSquare, Compass, RotateCcw, X } from 'lucide-react';
 import type { ChapterId, DifficultyTier, NavTab } from '../types/jarkom';
 
 interface SidebarProps {
@@ -20,27 +20,36 @@ const NAV_ITEMS: {
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
   {
+    id: 'beranda', label: 'Beranda', meta: 'Progres dan latihan', icon: LayoutGrid,
+  },
+  {
+    id: 'uas', label: 'Simulasi UAS', meta: '3 paket · Komdat Jarkom', icon: GraduationCap,
+  },
+  {
+    id: 'materiUas', label: 'Materi UAS', meta: 'A–B6 · Contoh interaktif', icon: BookOpen,
+  },
+  {
     id: 'dashboard',
-    label: 'Overview',
-    meta: 'Syllabus map & scores',
+    label: 'Ringkasan bab',
+    meta: 'Peta materi dan nilai',
     icon: Compass,
   },
   {
     id: 'quiz',
-    label: 'Question Bank',
-    meta: '100 items · MCQ & Fill',
+    label: 'Bank soal',
+    meta: '100 soal · PG dan isian',
     icon: CheckSquare,
   },
   {
     id: 'calc',
-    label: 'Calculation Lab',
+    label: 'Kalkulator',
     meta: 'CIDR, Fragment, CRC',
     icon: Calculator,
   },
   {
     id: 'reference',
-    label: 'Reference & Clinic',
-    meta: 'Ch 4–6 notes & misses',
+    label: 'Referensi',
+    meta: 'Catatan dan pembahasan',
     icon: BookOpen,
   },
 ];
@@ -64,17 +73,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [confirmReset, setConfirmReset] = useState(false);
 
   const content = (
-    <div className="flex h-full flex-col border-r border-[#DFDDD4] bg-[#FFFFFF] text-[#111318]">
-      {/* Masthead */}
+    <div className="lab-side flex h-full flex-col border-r border-[#DFDDD4] bg-[#FFFFFF] text-[#111318]">
+      {/* Identitas lab */}
       <div className="flex items-center justify-between border-b border-[#DFDDD4] px-5 py-4">
         <div>
-          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1D4ED8]">
-            Kurose &amp; Ross 9E
-          </div>
+
           <h1 className="mt-0.5 text-base font-bold tracking-tight text-[#111318]">
-            Jarkom EAS Lab
+            <AudioLines size={30}/> Jarkom Lab
           </h1>
-          <p className="font-mono text-[11px] text-[#4B5262]">CH 4–6 · EAS SCOPE ONLY</p>
+          <p className="font-mono text-[11px] text-[#4B5262]">KOMDAT · UAS 2026/2027</p>
         </div>
         <button
           type="button"
@@ -87,13 +94,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Primary Navigation */}
-      <nav aria-label="Primary workbench sections" className="flex-1 divide-y divide-[#EFECE4] overflow-y-auto">
+      <nav aria-label="Navigasi lab" className="flex-1 divide-y divide-[#EFECE4] overflow-y-auto">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
           return (
             <button
               key={item.id}
+              aria-current={active?'page':undefined}
               type="button"
               onClick={() => {
                 onSelectTab(item.id);
@@ -117,11 +125,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         })}
       </nav>
 
-      {/* Progress Telemetry */}
+      {['beranda','uas','materiUas'].includes(activeTab)?<div className="side-foot"><AudioLines size={21}/> Komdat · Gasal 26/27</div>:<>
       <div className="border-t border-[#DFDDD4] px-5 py-4">
         <div className="flex items-baseline justify-between">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4B5262]">
-            Overall Mastery
+            Progres Ch 4–6
           </span>
           <span className="font-mono text-lg font-bold text-[#111318] tabular-nums">
             {overallMastery}%
@@ -198,17 +206,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="flex w-full items-center justify-center gap-1.5 border border-[#DFDDD4] bg-[#FAF9F6] px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-[#4B5262] hover:border-[#111318] hover:text-[#111318]"
             >
               <RotateCcw className="h-3 w-3" />
-              Reset Progress
+              Reset Ch 4–6
             </button>
           )}
         </div>
       </div>
+    </>}
     </div>
   );
 
   return (
     <>
-      <aside className="hidden w-64 shrink-0 lg:block">{content}</aside>
+      <aside className="hidden w-60 shrink-0 lg:block sticky top-0 h-screen">{content}</aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">

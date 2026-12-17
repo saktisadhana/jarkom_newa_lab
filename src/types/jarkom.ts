@@ -6,7 +6,7 @@ export type CalcToolType = 'cidr' | 'fragment' | 'crc' | 'formula' | 'none';
 
 export type QuestionFormat = 'mcq' | 'fill';
 
-export type NavTab = 'dashboard' | 'quiz' | 'calc' | 'reference';
+export type NavTab = 'beranda' | 'materiUas' | 'uas' | 'dashboard' | 'quiz' | 'calc' | 'reference';
 
 export interface FillAnswerSpec {
   kind: 'number' | 'text' | 'binary' | 'ip';

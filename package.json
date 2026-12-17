@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "offline": "npm run build && node offline.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

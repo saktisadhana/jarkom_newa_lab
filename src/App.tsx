@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Uas } from './components/Uas';
 import { Menu } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { DashboardView } from './components/DashboardView';
@@ -9,7 +10,18 @@ import { useJarkomProgress } from './hooks/useJarkomProgress';
 import type { ChapterId, DifficultyTier, NavTab, QuestionFormat } from './types/jarkom';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
+  const [activeTab, setActiveTab] = useState<NavTab>(() => {
+    try {
+      const t=sessionStorage.getItem('jarkom-view')
+      if(t==='uas'||t==='materiUas')return t
+    } catch { /* Penyimpanan privat */ }
+    return 'beranda'
+  })
+  function navigasi(t:NavTab){
+    try { sessionStorage.setItem('jarkom-view',t) } catch { /* Tetap bisa belajar */ }
+    setActiveTab(t)
+    window.scrollTo(0,0)
+  };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [tierFilter, setTierFilter] = useState<DifficultyTier | 'all'>('all');
@@ -73,7 +85,7 @@ export function App() {
             setFormatFilter('all');
             setWrongOnly(false);
           }
-          setActiveTab(tab);
+          navigasi(tab);
         }}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
@@ -93,13 +105,18 @@ export function App() {
             <Menu className="h-4 w-4" />
             Menu
           </button>
-          <span className="text-sm font-bold tracking-tight text-[#111318]">Jarkom EAS Lab</span>
+          <span className="text-sm font-bold tracking-tight text-[#111318]">Jarkom Lab</span>
           <span className="border border-[#DFDDD4] bg-[#FAF9F6] px-2.5 py-1 font-mono text-xs font-bold text-[#1D4ED8] tabular-nums">
-            {metrics.overallMastery}%
+            UAS 26/27
           </span>
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">
+          {(activeTab === 'beranda' || activeTab === 'uas' || activeTab === 'materiUas') && (
+            <Uas beranda={activeTab==='beranda'} belajar={activeTab === 'materiUas'} buka={v => {
+              navigasi(v ? 'materiUas' : 'uas')
+            }} />
+          )}
           {activeTab === 'dashboard' && (
             <DashboardView
               metrics={metrics}
